@@ -1,1 +1,1 @@
-This is the manual for [Replicator](../../).
+This is the manual for [Replicator](../).
