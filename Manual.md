@@ -6,6 +6,7 @@
  - [ObjectPool]
     - [Configuration](#configuration)
     - [Use](#use)
+ - [MultiObjectPool](#multiobjectpool)
  - [Cleanup](#cleanup)
 
 ## Basics
@@ -67,12 +68,17 @@ public class MyScript : MonoBehaviour {
 
 For more information on the ways to spawn / recycle GameObjects, please refer to the [[API Reference|API]].
 
+## MultiObjectPool (from [0.2.0-alpha])
+
+A variant of [ObjectPool]. Allows multiple prefabs to be pooled, and when spawned will choose one at random. Configuration is the same [as for ObjectPools](#configuration), with the addition of an array editor to provide multiple source prefabs. Use is [identical to ObjectPool](#use)
+
 ## Cleanup
 
 Replicator provides cleanup scripts to reset components after recycling for the following components:
 
 - Rigidbody
 - Rigidbody2D
+- ParticleSystem (from [0.2.0-alpha])
 
 These can be found in the Add Component menus in Unity
 
@@ -85,3 +91,4 @@ For adding your own handlers to scripts for spawning and recycling, see the API 
 [ISpawned]: ../API#ispawned
 [IRecycled]: ../API#irecycled
 [IPooled]: ../API#ipooled
+[0.2.0-alpha]: ../../releases/tag/0.2.0-alpha
