@@ -107,12 +107,14 @@ Spawn a copy of `original` if it is a pooled GameObject.
 ##### Recycle
 
 **Overloads**:
-- `void Recycle(GameObject target, Transform parent = null)`
-- `void Recycle(GameObject target, float delay, Transform parent = null)`
+
+- `void Recycle(GameObject target)`
+- `void Recycle(GameObject target, float delay)`
 
 Recycle the `target` GameObject, if it was spawned from a pool.
 
 **Parameters**:
+
 - `target`: The GameObject to recycle
 - `delay`: An optional delay, in seconds, before recycling the GameObject
 
