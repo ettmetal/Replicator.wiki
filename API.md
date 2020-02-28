@@ -3,6 +3,7 @@ This API reference documents all areas of the public API for Replicator.
 _Please note_: while it is possible to configure a Unity project in a way which allows client code to use them, use of members marked internal is **neither intended nor supported for client code**.
 
 **Contents**
+
 - [Replicator](#replicator)
   - [Types](#types)
     - [ObjectPool](#objectpool)
@@ -39,6 +40,7 @@ Asset representing and providing a pool of GameObjects.
 Spawn a GameObject from the pool, if one is available.
 
 **Parameters**
+
 - `position`: Position of the spawned GameObject
 - `rotation`: Rotation of the spawned GameObject
 - `parent`: (optional) Parent of the spawned GameObject
@@ -50,6 +52,7 @@ Spawn a GameObject from the pool, if one is available.
 Recycle the gameObject if it belongs to this pool.
 
 **Parameters**
+
 - `gameObject `: The GameObject to recycle
 
 ### Interfaces
@@ -79,6 +82,7 @@ Callback to implement cleanup or other actions when the GameObject this script i
 #### IPooled
 
 ##### Implements
+
 - [ISpawned]
 - [IRecycled]
 
@@ -93,12 +97,14 @@ Extensions to UnityEngine.MonoBehaviour to facilitate mimicking Unity's `Instant
 ##### Spawn
 
 **Overloads**:
-- `GameObject Spawn(GameObject original)`
-- `GameObject Spawn(GameObject original, Vector3 position, Quaternion rotation)`
+
+- `GameObject Spawn(GameObject original, Transform parent = null)`
+- `GameObject Spawn(GameObject original, Vector3 position, Quaternion rotation, Transform parent = null)`
 
 Spawn a copy of `original` if it is a pooled GameObject.
 
 **Parameters**:
+
 - `original`: The GameObject to spawn a copy of
 - `position`: Position of the spawned GameObject
 - `rotation`: Rotation of the spawned GameObject
@@ -125,12 +131,14 @@ Extensions to UnityEngine.GameObject for Spawning & Recycling them.
 ##### Spawn
 
 **Overloads**:
+
 - `GameObject Spawn(Transform parent = null)`
 - `GameObject Spawn(Vector3 position, Quaternion rotation, Transform parent = null)`
 
 Spawn a copy of the GameObject, if it is a pooled GameObject.
 
 **Parameters**:
+
 - `position`: Position of the spawned GameObject
 - `rotation`: Rotation of the spawned GameObject
 - `parent`: (optional) Parent of the spawned GameObject

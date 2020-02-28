@@ -1,4 +1,4 @@
-[Replicator](../) provides GameObject pooling for Unity projects. Pooling can improve performance where an object would be Instantiated and Destroyed repeatedly. To facilitate this, Replicator operates using operations analogous to Instantiate and Destroy, namely Spawn and Recycle.
+[Replicator](../) provides GameObject pooling for Unity projects. Pooling can improve performance where an object would be Instantiated and Destroyed repeatedly. To facilitate this, Replicator operates using operations analogous to Instantiate and Destroy, namely Spawn and Recycle. It also provides a way to hook-in to the spawn/release cycle (see [Custom](#custom)).
 
 **Contents**:
  - [Basics](#basics)
@@ -8,6 +8,7 @@
     - [Use](#use)
  - [MultiObjectPool](#multiobjectpool)
  - [Cleanup](#cleanup)
+  - [Custom](#custom)
 
 ## Basics
 
@@ -40,12 +41,18 @@ An ObjectPool is both a runtime pool of GameObjects which can be used for spawni
 ObjectPools contain the following options:
 
 - **Prefab**: a GameObject, the prefab that the pool will spawn
-- **Pre Load**: a checkbox
-  - when checked, the objects will be instantiated when the pool becomes active
-  - when unchecked, the objects will not be instantiated until an object is spawned and none are available
-- **Capacity**: an integer, the maximum capacity of the pool
-  - When overridden by Grow, and preload is checked, this is the number of objects which will be preloaded
-- **Grow**: a checkbox, determines if the pool should be allowed to grow - this overrides capacity
+- **Pre Load**: an integer
+  - Defaults to being equal to Capacity
+  - The number of instances to create when the game loads, the others being instantiated as requested until the capacity is exhausted
+- **Capacity**: an integer, the capacity of the pool (not including growth, if applicable)
+- **Growth**: a multi-select, which determines how the pool will grow, or if it will. Used when more objects are requested and the pool does not have any available to spawn (changed in [0.3.0-alpha])
+  - None: The pool will not grow
+  - Single: The pool will grow by one each time an object is requested and one is not available
+  - Tenth: The pool will increase in size equal to 1/10 of its capacity
+  - Quarter: The pool will increase in size equal to 1/4 of its capacity
+  - Half: The pool will increase in size equal to 1/2 of its capacity
+  - Double: The pool will increase in size to double its capacity
+- **Hide Unspawned**: a checkbox, determines if inactive objects in the pool will be shown in the hierarchy
 
 ![Object pool configuration showing all options](https://github.com/ettmetal/Replicator/blob/master/screenshots/object-pool.png)
 
@@ -70,7 +77,11 @@ For more information on the ways to spawn / recycle GameObjects, please refer to
 
 ## MultiObjectPool (from [0.2.0-alpha])
 
-A variant of [ObjectPool]. Allows multiple prefabs to be pooled, and when spawned will choose one at random. Configuration is the same [as for ObjectPools](#configuration), with the addition of an array editor to provide multiple source prefabs. Use is [identical to ObjectPool](#use)
+A variant of [ObjectPool]. Allows multiple prefabs to be pooled, and when spawned will choose one at random. Configuration is the same [as for ObjectPools](#configuration). Use is [identical to ObjectPool](#use).
+
+It differs from regular ObjectPools only in that it provides an interface for slecting and ordering the variants that the pool can spawn. Order has no effect on probability of spawning an object.
+
+![The variant editor for Multi-Object Pools](https://github.com/ettmetal/Replicator/blob/master/screenshots/multi-pool.png)
 
 ## Cleanup
 
@@ -84,6 +95,8 @@ These can be found in the Add Component menus in Unity
 
 ![The Pooling components listed in the Add Component menu, Rigidbody Cleanup and Rigidbody 2D Cleanup](https://github.com/ettmetal/Replicator/blob/master/screenshots/cleanup-components.png)
 
+### Custom
+
 For adding your own handlers to scripts for spawning and recycling, see the API reference for the [ISpawned], [IRecycled] and [IPooled] interfaces.
 
 [ObjectPool]: #objectpool
@@ -92,3 +105,4 @@ For adding your own handlers to scripts for spawning and recycling, see the API 
 [IRecycled]: ../API#irecycled
 [IPooled]: ../API#ipooled
 [0.2.0-alpha]: ../../releases/tag/0.2.0-alpha
+[0.3.0-alpha]: ../../releases/tag/0.3.0-alpha
